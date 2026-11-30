@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JJ RAMOS — Diseño gráfico</title>
+<meta name="description" content="JJ Ramos. Diseño gráfico e imprenta desde Extremadura. Demo de web en construcción.">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* === CAMBIA EL COLOR DE LA WEB AQUI === */
+  --accent:#ff2e88;
+  --ink:#0e0e0f;
+  --paper:#f1ede4;
+  --mute:#8d8a83;
+  --line:rgba(241,237,228,.16);
+  --pad:clamp(18px,3.2vw,48px);
+  --display:'Archivo',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--display);font-stretch:100%;overflow-x:hidden;min-height:100vh;cursor:default}
+::selection{background:var(--accent);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+/* grano de papel */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* barra superior */
+.bar{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--pad)*.6) var(--pad);mix-blend-mode:difference;color:#fff}
+.bar a{padding:6px 0}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+.bar .logo{font-weight:900;font-stretch:125%;letter-spacing:-.02em;font-size:15px;text-transform:uppercase}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);z-index:95;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .2s;mix-blend-mode:normal;opacity:0}
+.cur.on{opacity:1}
+.cur.big{width:84px;height:84px;background:var(--accent);mix-blend-mode:normal}
+.cur span{position:absolute;inset:0;display:grid;place-items:center;font:700 10px var(--mono);color:var(--ink);letter-spacing:.06em;opacity:0;transition:opacity .2s}
+.cur.big span{opacity:1}
+@media (hover:none){.cur{display:none}}
+@media (hover:hover){body,a,button{cursor:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--pad)*2.4) var(--pad) var(--pad);overflow:hidden;isolation:isolate}
+.reg{position:absolute;width:34px;height:34px;opacity:.7;z-index:2}
+.reg svg{width:100%;height:100%;stroke:var(--paper);fill:none;stroke-width:1}
+.reg.tl{top:76px;left:var(--pad)}.reg.tr{top:76px;right:var(--pad)}
+.reg.bl{bottom:var(--pad);left:var(--pad);display:none}
+.hero-top{position:absolute;top:calc(var(--pad)*2.4 + 12px);left:50%;transform:translateX(-50%);text-align:center;color:var(--mute);line-height:1.8;z-index:2}
+.hero-top b{color:var(--paper);font-weight:700}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+.name{position:relative;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.78;letter-spacing:-.045em;font-size:min(18.6vw,420px);margin-left:-.04em;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.name .row{display:block;position:relative;white-space:nowrap}
+.name .l{position:absolute;inset:0;display:block;mix-blend-mode:normal;transition:transform .7s cubic-bezier(.2,.9,.1,1)}
+.name .l.c{color:#00e5ff;transform:translate(calc(var(--mx,0)*-1px - .018em),.012em)}
+.name .l.y{color:#ffe600;transform:translate(calc(var(--mx,0)*1px + .02em),calc(var(--my,0)*-1px - .012em))}
+.name .l.m{color:var(--accent);transform:translate(calc(var(--my,0)*1px),calc(var(--mx,0)*1px*.5))}
+.name .l.k{color:var(--paper)}
+.name .row.ghost{visibility:hidden}
+.name.locked .l.c,.name.locked .l.y,.name.locked .l.m{transform:translate(0,0)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(22px,3vw,40px);position:relative;z-index:2}
+.hero-foot p{max-width:34ch;font-size:clamp(15px,1.3vw,19px);line-height:1.35;color:var(--paper)}
+.hero-foot p em{font-style:normal;color:var(--accent)}
+.lock{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:12px 16px;border-radius:99px;display:flex;gap:10px;align-items:center;background:transparent;color:var(--paper);transition:background .25s,color .25s,border-color .25s}
+.lock:hover,.name.locked~.hero-foot .lock{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.lock i{font-style:normal;width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* MARQUEE */
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.marq div{display:inline-flex;gap:0;animation:mq 28s linear infinite;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(22px,3.4vw,46px);letter-spacing:-.02em}
+.marq span{padding-right:.7em;display:inline-flex;align-items:center;gap:.7em}
+.marq span::after{content:"✺";font-size:.7em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* MENSAJE */
+.msg{padding:clamp(90px,14vw,220px) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.msg .mono{grid-column:1/-1;color:var(--mute);margin-bottom:8px}
+.msg h2{grid-column:1/-1;font-weight:800;font-stretch:100%;font-size:clamp(30px,5.6vw,92px);line-height:1.02;letter-spacing:-.035em;max-width:19ch}
+.msg h2 .w{display:inline-block;opacity:.18;transition:opacity .4s,color .4s}
+.msg h2 .w.on{opacity:1}
+.msg h2 .w.hl.on{color:var(--accent)}
+.msg .sig{grid-column:1/-1;margin-top:clamp(30px,4vw,60px);display:flex;align-items:center;gap:18px;color:var(--mute)}
+.msg .sig svg{width:clamp(120px,14vw,200px);height:auto;stroke:var(--accent);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.2s cubic-bezier(.6,.1,.2,1)}
+.msg .sig.on svg{stroke-dashoffset:0}
+
+/* TRABAJOS - scroll horizontal */
+.work{position:relative;height:420vh}
+.work .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.work .head{position:absolute;top:calc(var(--pad)*2.2);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-start;z-index:3;pointer-events:none}
+.work .head h2{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(30px,4.4vw,72px);line-height:.86;letter-spacing:-.04em}
+.work .head h2 span{color:var(--accent)}
+.work .count{text-align:right;color:var(--mute);line-height:1.8}
+.work .count b{color:var(--paper);font-size:clamp(28px,3vw,44px);font-family:var(--display);font-weight:800;letter-spacing:-.03em;display:block}
+.track{display:flex;gap:clamp(18px,2.4vw,36px);padding:0 var(--pad);will-change:transform;margin-top:clamp(100px,13vh,150px)}
+.card{flex:0 0 auto;width:min(34vw,43svh);min-width:240px;position:relative}
+.art{position:relative;aspect-ratio:4/5;overflow:hidden;background:#171718;border:1px solid var(--line)}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .print{clip-path:circle(0% at var(--px,50%) var(--py,50%));transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+.card.on .art .print,.card:hover .art .print{clip-path:circle(150% at var(--px,50%) var(--py,50%))}
+.art .tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--ink);color:var(--paper);padding:5px 8px;border-radius:2px}
+.art .tag.b{background:var(--accent);color:var(--ink);opacity:0;transition:opacity .3s}
+.art .tag.a{transition:opacity .3s}
+.card.on .tag.a,.card:hover .tag.a{opacity:0}
+.card.on .tag.b,.card:hover .tag.b{opacity:1}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;align-items:baseline}
+.cap h3{font-weight:700;font-stretch:100%;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.02em}
+.cap .mono{color:var(--mute);white-space:nowrap}
+.card .num{position:absolute;right:-6px;top:-26px;font:900 clamp(46px,6vw,96px)/1 var(--display);font-stretch:125%;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line);z-index:-1}
+.prog{position:absolute;left:var(--pad);right:var(--pad);bottom:38px;height:1px;background:var(--line);z-index:3}
+.prog i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
+.hint{position:absolute;left:var(--pad);bottom:12px;color:var(--mute);z-index:3}
+
+/* HALL OF FAME / indice */
+.idx{padding:clamp(80px,10vw,160px) var(--pad)}
+.idx h2{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.86;letter-spacing:-.04em;margin-bottom:clamp(30px,5vw,70px)}
+.idx h2 span{color:var(--accent)}
+.irow .t{font-weight:800;font-stretch:112%;font-size:clamp(22px,4.2vw,64px);letter-spacing:-.035em;line-height:1;text-transform:uppercase;transition:transform .4s cubic-bezier(.2,.9,.1,1)}
+.irow .mono{color:var(--mute)}
+.irow:hover .t{transform:translateX(18px);color:var(--accent)}
+.irow:hover{background:linear-gradient(90deg,rgba(255,255,255,.03),transparent)}
+.irow{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:clamp(16px,2vw,28px) 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.irow{grid-template-columns:34px 1fr}.irow .y{display:none}}
+
+/* SERVICIOS */
+.srv{padding:clamp(60px,8vw,120px) var(--pad);display:grid;grid-template-columns:1fr 2fr;gap:30px}
+.srv .mono{color:var(--mute)}
+.srv ul{list-style:none}
+.srv li{padding:clamp(18px,2.4vw,34px) 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:6px}
+.srv li:last-child{border-bottom:1px solid var(--line)}
+.srv li b{font-weight:800;font-size:clamp(26px,3.6vw,56px);letter-spacing:-.035em;line-height:1;font-stretch:100%}
+.srv li span{color:var(--mute);max-width:46ch;font-size:15px;line-height:1.45}
+.srv li:hover b{color:var(--accent)}
+@media(max-width:760px){.srv{grid-template-columns:1fr}}
+
+/* CONTACTO */
+.contact{padding:clamp(90px,12vw,200px) var(--pad) var(--pad);position:relative;overflow:hidden}
+.contact .mono{color:var(--mute)}
+.contact a.big{display:block;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:min(11.4vw,260px);line-height:.8;letter-spacing:-.05em;margin:18px 0 clamp(30px,5vw,70px) -.03em;transition:color .25s}
+.contact a.big:hover{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{border:1px solid var(--line);border-radius:99px;padding:12px 18px;transition:background .25s,color .25s,border-color .25s}
+.links a:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(40px,6vw,90px) 0 0;color:var(--mute)}
+
+/* entrada */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* movil: sin scroll horizontal pinned, carrusel por swipe */
+@media(max-width:760px){
+  .work{height:auto}
+  .work .pin{position:relative;height:auto;padding:calc(var(--pad)*2.6) 0 calc(var(--pad)*2);display:block}
+  .work .head{position:relative;top:auto;left:auto;right:auto;padding:0 var(--pad);margin-bottom:28px}
+  .track{margin-top:0;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:16px;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .card{width:78vw;scroll-snap-align:center}
+  .prog,.hint,.work .count{display:none}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .reg.tl,.reg.tr{top:64px}
+  .hero-top{width:100%;top:calc(var(--pad)*2.2 + 14px)}
+  .bar nav a:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){.grain,.marq div,.dot{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur"><span id="curt">VER</span></div>
+
+<header class="bar mono">
+  <a href="#top" class="logo">JJ Ramos</a>
+  <nav>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="reg tl"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="8"/><path d="M17 0v34M0 17h34"/></svg></div>
+  <div class="reg tr"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="8"/><path d="M17 0v34M0 17h34"/></svg></div>
+  <div class="hero-top mono"><span class="dot"></span><b>Disponible</b> para proyectos<br>Extremadura, España</div>
+
+  <h1 class="name" id="name" aria-label="JJ Ramos">
+    <span class="row" aria-hidden="true"><span class="l c">JJ</span><span class="l y">JJ</span><span class="l m">JJ</span><span class="l k">JJ</span><span style="visibility:hidden">JJ</span></span>
+    <span class="row" aria-hidden="true"><span class="l c">RAMOS</span><span class="l y">RAMOS</span><span class="l m">RAMOS</span><span class="l k">RAMOS</span><span style="visibility:hidden">RAMOS</span></span>
+  </h1>
+
+  <div class="hero-foot">
+    <p>Diseño gráfico que <em>sale de la pantalla</em> y acaba impreso. Identidad, redes y producción, todo en la misma mesa.</p>
+    <button class="lock" id="lock" type="button"><i></i><span id="locktxt">Toca para registrar</span></button>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="msg" id="mensaje">
+  <div class="mono rv">Mensaje de JJ</div>
+  <h2 id="lead" aria-label="Diseño bien hecho se nota cuando lo tienes en la mano. Por eso lo diseño y lo imprimo yo.">Diseño bien hecho se nota cuando lo tienes en la mano. <span class="hl">Por eso lo diseño y lo imprimo yo.</span></h2>
+  <div class="sig rv" id="sig">
+    <svg viewBox="0 0 200 70" aria-hidden="true"><path d="M8 52c14-30 24-44 34-42 9 2-6 40-2 44 5 5 22-30 30-30 6 0-4 24 2 26 8 3 22-22 30-20 4 1 0 14 6 14 9 0 26-12 40-14 6-1 16 0 24 4"/></svg>
+    <span class="mono">Texto de ejemplo</span>
+  </div>
+</section>
+
+<section class="work" id="trabajos">
+  <div class="pin">
+    <div class="head">
+      <h2>Trabajos<br><span>seleccionados</span></h2>
+      <div class="count mono">Proyecto<b id="cnt">01 / 06</b></div>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="hint mono">Desliza · pasa el ratón o toca para ver el impreso</div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="idx" id="indice">
+  <h2>Todo<br><span>lo hecho</span></h2>
+  <div id="list"></div>
+</section>
+
+<section class="srv" id="servicios">
+  <div class="mono">Qué hago</div>
+  <ul>
+    <li class="rv"><b>Identidad y logotipos</b><span>Marcas con sistema: logotipo, color, tipografía y las normas para que aguante años.</span></li>
+    <li class="rv"><b>Diseño para impresión</b><span>Cartelería, folletos, packaging y photocalls textiles, preparados para que salgan como en pantalla.</span></li>
+    <li class="rv"><b>Redes sociales</b><span>Piezas, plantillas y una línea gráfica con carácter, sin que parezcan sacadas de una plantilla.</span></li>
+    <li class="rv"><b>Producción con imprenta</b><span>Del archivo al producto final con el mismo criterio. Tolerancias, materiales y plazos claros.</span></li>
+  </ul>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="mono">¿Tienes algo en mente?</div>
+  <a class="big" href="mailto:hola@jjramos.com" id="mail">Hablamos</a>
+  <div class="links mono">
+    <a href="mailto:hola@jjramos.com">hola@jjramos.com</a>
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+  </div>
+  <footer class="mono"><span>© 2026 JJ Ramos · jjramos.com</span><span>Demo con contenido de ejemplo</span><a href="#top">Subir ↑</a></footer>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* marquee */
+const words=['Diseño gráfico','Imprenta','Photocalls','Identidad','Redes','Extremadura'];
+$('#mq').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* cursor */
+const cur=$('#cur'),curt=$('#curt');let cx=0,cy=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
+(function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+function hoverCursor(el,txt){el.addEventListener('pointerenter',()=>{curt.textContent=txt;cur.classList.add('big')});el.addEventListener('pointerleave',()=>cur.classList.remove('big'))}
+
+/* hero: desregistro CMYK que reacciona al ratón y se bloquea al tocar */
+const name=$('#name'),lock=$('#lock'),lt=$('#locktxt'),hero=$('#hero');
+let locked=false;
+function setOff(x,y){name.style.setProperty('--mx',x);name.style.setProperty('--my',y)}
+hero.addEventListener('pointermove',e=>{if(locked||e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();setOff(((e.clientX-r.left)/r.width-.5)*46,((e.clientY-r.top)/r.height-.5)*30)});
+function toggle(){locked=!locked;name.classList.toggle('locked',locked);lt.textContent=locked?'Registrado. Toca para desajustar':'Toca para registrar'}
+name.addEventListener('click',toggle);lock.addEventListener('click',toggle);
+hoverCursor(name,'REGIS-TRAR');
+if(!reduce){let t=0;(function wob(){if(!locked&&matchMedia('(hover:none)').matches){t+=.012;setOff(Math.sin(t)*14,Math.cos(t*1.3)*9)}requestAnimationFrame(wob)})()}
+setTimeout(()=>{if(!locked&&matchMedia('(hover:none)').matches&&!sessionStorage.seen){}},0);
+
+/* mensaje: palabras que se encienden con el scroll */
+const lead=$('#lead');
+(function(){
+  const out=[];
+  lead.childNodes.forEach(n=>{
+    const hl=n.nodeType===1&&n.classList.contains('hl');
+    n.textContent.split(/(\s+)/).forEach(p=>{
+      if(!p.trim()){out.push(' ');return}
+      out.push(`<span class="w${hl?' hl':''}">${p}</span>`);
+    });
+  });
+  lead.innerHTML=out.join('');
+})();
+const ws=$$('#lead .w');
+function leadScroll(){const r=lead.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.35)));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<p*1.05))}
+
+/* arte generado: cada proyecto = boceto (lineas) + impreso (relleno) */
+const P=[
+ {t:'Marca para cafetería',c:'Cliente de ejemplo',y:'2026',k:'Identidad',s:'rings',pal:['#ff2e88','#f1ede4','#0e0e0f']},
+ {t:'Photocall textil 3×2',c:'Evento de ejemplo',y:'2026',k:'Impresión',s:'stripes',pal:['#00b7ff','#ffe600','#0e0e0f']},
+ {t:'Cartel de festival',c:'Cliente de ejemplo',y:'2025',k:'Cartelería',s:'sun',pal:['#ffe600','#ff2e88','#0e0e0f']},
+ {t:'Packaging de aceite',c:'Cliente de ejemplo',y:'2025',k:'Packaging',s:'grid',pal:['#1fd18b','#f1ede4','#0e0e0f']},
+ {t:'Línea gráfica para redes',c:'Cliente de ejemplo',y:'2025',k:'Redes',s:'blob',pal:['#ff6a1a','#f1ede4','#0e0e0f']},
+ {t:'Merchandising textil',c:'Cliente de ejemplo',y:'2024',k:'Textil',s:'halftone',pal:['#7a5cff','#f1ede4','#0e0e0f']}
+];
+const W=400,H=500;
+function shapes(s,a,b,fill){ // fill=true => impreso
+  const f=(c)=>fill?`fill="${c}"`:'fill="none"';
+  const st=fill?'':`stroke="#f1ede4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 5"`;
+  let o='';
+  if(s==='rings'){for(let i=0;i<7;i++){const r=30+i*26;o+=`<circle cx="200" cy="250" r="${r}" ${fill?`fill="${i%2?b:a}"`:'fill="none"'} ${st}/>`.replace('fill="none" ','fill="none" ')}
+    o=[...Array(7)].map((_,i)=>7-1-i).map(i=>{const r=30+i*28;return `<circle cx="200" cy="250" r="${r}" ${fill?`fill="${i%2?b:a}"`:'fill="none"'} ${st}/>`}).join('');
+    o+=fill?`<rect x="168" y="218" width="64" height="64" fill="#0e0e0f"/><path d="M180 270V230h12c10 0 14 6 14 12s-5 12-14 12h-6" stroke="${a}" stroke-width="7" fill="none"/>`:`<rect x="168" y="218" width="64" height="64" fill="none" ${st}/>`}
+  if(s==='stripes'){for(let i=0;i<9;i++){const x=-60+i*60;o+=`<path d="M${x} 520L${x+260} -20h40L${x+40} 520z" ${f(i%2?b:a)} ${st}/>`}
+    o+=fill?`<circle cx="200" cy="250" r="84" fill="#0e0e0f"/><text x="200" y="262" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="42" fill="#f1ede4">PHOTO</text>`:`<circle cx="200" cy="250" r="84" fill="none" ${st}/>`}
+  if(s==='sun'){o+=fill?`<rect width="400" height="500" fill="${b}"/>`:'';
+    for(let i=0;i<12;i++){const y=250+i*22;o+=`<rect x="60" y="${y}" width="280" height="${6+i*1.5}" ${f(a)} ${st}/>`}
+    o+=`<circle cx="200" cy="200" r="110" ${f(a)} ${st}/>`;
+    o+=fill?`<rect x="30" y="30" width="340" height="40" fill="#0e0e0f"/><text x="46" y="58" font-family="Space Mono" font-weight="700" font-size="16" fill="${a}">FEST 26 / LIVE</text>`:''}
+  if(s==='grid'){for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=22+c*92,y=40+r*88,sh=(r+c)%3;
+      o+= sh===0?`<circle cx="${x+40}" cy="${y+38}" r="36" ${f(a)} ${st}/>`: sh===1?`<rect x="${x+4}" y="${y+2}" width="72" height="72" ${f(b)} ${st}/>`:`<path d="M${x+40} ${y}l40 76h-80z" ${f(a)} ${st}/>`}}
+  if(s==='blob'){o+=`<path d="M70 300c-30-90 40-190 130-170s140 90 110 180-120 120-180 70c-30-24-50-44-60-80z" ${f(a)} ${st}/>`;
+    o+=`<path d="M150 330c-20-50 20-100 70-90s70 60 40 100-90 40-110-10z" ${f(b)} ${st}/>`;
+    o+=fill?`<circle cx="230" cy="280" r="26" fill="#0e0e0f"/>`:`<circle cx="230" cy="280" r="26" fill="none" ${st}/>`}
+  if(s==='halftone'){for(let r=0;r<22;r++)for(let c=0;c<17;c++){const x=12+c*23.5+(r%2?11:0),y=14+r*22;const d=Math.hypot(x-200,y-250)/260;const rad=Math.max(.8,11*(1-d));
+      o+=fill?`<circle cx="${x}" cy="${y}" r="${rad.toFixed(1)}" fill="${a}"/>`:`<circle cx="${x}" cy="${y}" r="${(rad*.35).toFixed(1)}" fill="#f1ede4" fill-opacity=".5"/>`}}
+  return o;
+}
+function art(p,fill){
+  const bg=fill?(p.s==='sun'?p.pal[1]:'#0e0e0f'):'#171718';
+  const reg=fill?`<g stroke="#f1ede4" stroke-width="1" fill="none" opacity=".6"><circle cx="372" cy="28" r="8"/><path d="M372 14v28M358 28h28"/></g>`:'';
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/>${shapes(p.s,p.pal[0],p.pal[1],fill)}${reg}</svg>`;
+}
+const track=$('#track');
+track.innerHTML=P.map((p,i)=>`<article class="card" data-i="${i}">
+  <div class="num">0${i+1}</div>
+  <div class="art">${art(p,false)}<div class="print" style="position:absolute;inset:0">${art(p,true)}</div>
+    <span class="tag a mono">Boceto</span><span class="tag b mono">Impreso</span></div>
+  <div class="cap"><h3>${p.t}</h3><span class="mono">${p.c} · ${p.y}</span></div></article>`).join('');
+$('#list').innerHTML=P.map((p,i)=>`<div class="irow"><span class="mono">0${i+1}</span><span class="t">${p.t}</span><span class="mono y">${p.k} · ${p.y}</span></div>`).join('');
+$$('.card').forEach(c=>{
+  hoverCursor(c,'VER');
+  c.addEventListener('pointermove',e=>{const r=c.querySelector('.art').getBoundingClientRect();c.style.setProperty('--px',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--py',((e.clientY-r.top)/r.height*100)+'%')});
+  c.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)c.classList.toggle('on')});
+});
+
+/* scroll horizontal anclado (escritorio) */
+const work=$('#work')||$('#trabajos'),prog=$('#prog'),cnt=$('#cnt');
+function workScroll(){
+  if(innerWidth<=760){track.style.transform='';return}
+  const r=work.getBoundingClientRect(),total=work.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const max=track.scrollWidth-innerWidth+parseFloat(getComputedStyle(track).paddingLeft)*1;
+  track.style.transform=`translate3d(${-p*max}px,0,0)`;
+  prog.parentElement.style.setProperty('--p',p);prog.style.setProperty('--p',p);prog.style.transform=`scaleX(${p})`;
+  // proyecto activo = el mas cercano al 40% de la pantalla
+  let best=0,bd=1e9;$$('.card').forEach((c,i)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-innerWidth*.5);if(d<bd){bd=d;best=i}});
+  cnt.textContent=`0${best+1} / 0${P.length}`;
+}
+// movil: auto-revelar el impreso en la tarjeta centrada
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(matchMedia('(hover:none)').matches&&innerWidth<=760)e.target.classList.toggle('on',e.isIntersecting&&e.intersectionRatio>.8)}),{root:null,threshold:[.8]});
+  $$('.card').forEach(c=>io.observe(c));
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rv.unobserve(e.target)}}),{threshold:.2});
+  $$('.rv').forEach(el=>rv.observe(el));
+  const sg=$('#sig');new IntersectionObserver(([e])=>{if(e.isIntersecting)sg.classList.add('on')},{threshold:.6}).observe(sg);
+}else{$$('.rv').forEach(e=>e.classList.add('on'))}
+hoverCursor($('#mail'),'ESCRIBIR');
+
+let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{leadScroll();workScroll();tick=false})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.fonts&&document.fonts.ready.then(onScroll);onScroll();
+})();
+</script>
+</body>
+</html>
