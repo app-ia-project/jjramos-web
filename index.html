@@ -599,7 +599,7 @@ function plgScroll(){
   });
 }
 if('IntersectionObserver' in window){
-  const pio=new IntersectionObserver(es=>es.forEach(e=>{if(innerWidth<=860)e.target.classList.toggle('on',e.isIntersecting&&e.intersectionRatio>.45)}),{threshold:[.45]});
+  const pio=new IntersectionObserver(es=>es.forEach(e=>{if(innerWidth<=860){const on=e.isIntersecting&&e.intersectionRatio>.45;e.target.classList.toggle('on',on);e.target.classList.toggle('printed',on)}}),{threshold:[.45]});
   plgs.forEach(g=>pio.observe(g));
 }else plgs.forEach(g=>g.classList.add('on'));
 
