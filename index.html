@@ -89,14 +89,14 @@ a{color:inherit;text-decoration:none}
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--pad)*2.4) var(--pad) var(--pad);overflow:hidden;isolation:isolate}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,15,.55),rgba(14,14,15,0) 30%,rgba(14,14,15,0) 55%,rgba(14,14,15,.7));pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(241,237,228,.7),rgba(241,237,228,0) 30%,rgba(241,237,228,0) 50%,rgba(241,237,228,.8));pointer-events:none}
 .reg{position:absolute;width:34px;height:34px;opacity:.7;z-index:2}
-.reg svg{width:100%;height:100%;stroke:var(--paper);fill:none;stroke-width:1}
+.reg svg{width:100%;height:100%;stroke:var(--ink);fill:none;stroke-width:1}
 .reg.tl{top:76px;left:var(--pad)}.reg.tr{top:76px;right:var(--pad)}
-.hero-top{position:absolute;top:calc(var(--pad)*2.4 + 12px);left:50%;transform:translateX(-50%);text-align:center;color:var(--mute);line-height:1.8;z-index:2;opacity:0;transition:opacity 1s .9s}
+.hero-top{position:absolute;top:calc(var(--pad)*2.4 + 12px);left:50%;transform:translateX(-50%);text-align:center;color:#55524c;line-height:1.8;z-index:2;opacity:0;transition:opacity 1s .9s}
 .ready .hero-top{opacity:1}
-.hero-top b{color:var(--paper);font-weight:700}
-.hero-top .clock{color:var(--paper)}
+.hero-top b{color:var(--ink);font-weight:700}
+.hero-top .clock{color:var(--ink)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.2}}
 .name{position:relative;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.78;letter-spacing:-.045em;font-size:min(18.6vw,420px);margin-left:-.04em;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -105,7 +105,8 @@ a{color:inherit;text-decoration:none}
 .name .l.c{color:#00e5ff;transform:translate(calc(var(--mx,0)*-1px - .018em),.012em)}
 .name .l.y{color:#ffe600;transform:translate(calc(var(--mx,0)*1px + .02em),calc(var(--my,0)*-1px - .012em))}
 .name .l.m{color:var(--accent);transform:translate(calc(var(--my,0)*1px),calc(var(--mx,0)*1px*.5))}
-.name .l.k{color:var(--paper)}
+.name .l.k{color:var(--ink)}
+.name .l.c,.name .l.y,.name .l.m{mix-blend-mode:multiply}
 .name .l{transition:transform .7s cubic-bezier(.2,.9,.1,1)}
 .name.locked .l.c,.name.locked .l.y,.name.locked .l.m{transform:translate(0,0)}
 .name i{display:inline-block;font-style:normal;transform:translateY(105%) rotate(7deg);opacity:0;transform-origin:0 100%;font-variation-settings:'wght' 900}
@@ -113,15 +114,15 @@ a{color:inherit;text-decoration:none}
 .ready .name.live i{transition:none}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(22px,3vw,40px);position:relative;z-index:2;opacity:0;transition:opacity 1s .9s}
 .ready .hero-foot{opacity:1}
-.hero-foot p{max-width:34ch;font-size:clamp(15px,1.3vw,19px);line-height:1.35}
+.hero-foot p{color:var(--ink);max-width:34ch;font-size:clamp(15px,1.3vw,19px);line-height:1.35}
 .hero-foot p.quote{font-size:clamp(17px,1.5vw,22px);font-style:italic}
-.hero-foot .cite{display:block;margin-top:10px;font:700 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.hero-foot .cite{display:block;margin-top:10px;font:700 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:#55524c}
 .hero-foot .cite::before{content:"\2014\00a0"}
 .hero-foot p em{font-style:normal;color:var(--accent)}
-.lock{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:12px 16px;border-radius:99px;display:flex;gap:10px;align-items:center;background:transparent;color:var(--paper);transition:background .25s,color .25s,border-color .25s}
+.lock{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(14,14,15,.35);padding:12px 16px;border-radius:99px;display:flex;gap:10px;align-items:center;background:transparent;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
 .lock:hover,.name.locked~.hero-foot .lock{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .lock i{font-style:normal;width:8px;height:8px;border-radius:50%;background:currentColor}
-.edtag{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;color:var(--mute);z-index:2;white-space:nowrap;opacity:0;transition:opacity 1s 1.2s}
+.edtag{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;color:#55524c;z-index:2;white-space:nowrap;opacity:0;transition:opacity 1s 1.2s}
 .ready .edtag{opacity:1}
 
 /* MARQUEE */
@@ -155,9 +156,10 @@ a{color:inherit;text-decoration:none}
 .pxl .base h2 span,.pxl .fill h2 span{display:block}
 .pxl .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 30px);display:flex;justify-content:space-between;z-index:3;transition:color .25s}
 body.onfill .pxl .cap{color:var(--ink)}
-body.onfill .bar,body.onfill .spine,body.onfill .folio{color:var(--ink)}
-body.onfill .mbtn{color:var(--ink);border-color:rgba(14,14,15,.4)}
-body.onfill .mbtn i{background:var(--ink)}
+body.onfill .bar,body.onfill .spine,body.onfill .folio,body.onpaper .bar,body.onpaper .spine,body.onpaper .folio,body.onpaper .crop{color:var(--ink)}
+body.onpaper .folio b{color:var(--ink)}
+body.onfill .mbtn,body.onpaper .mbtn{color:var(--ink);border-color:rgba(14,14,15,.4)}
+body.onfill .mbtn i,body.onpaper .mbtn i{background:var(--ink)}
 .pxl .quote{position:relative;z-index:2;max-width:13ch;padding:0 var(--pad);text-align:center;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(30px,9.4vw,150px);line-height:.95;letter-spacing:-.04em;color:var(--paper);transition:color .25s}
 .pxl .quote .w{display:inline-block;margin:0 .12em;opacity:.1;will-change:transform,opacity}
 body.onfill .pxl .quote{color:var(--ink)}
@@ -282,7 +284,7 @@ noscript #pre{display:none}
 </style>
 <noscript><style>#pre{display:none}.name i,.hero-top,.hero-foot,.reg,.bar,.edtag{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
+<body class="onpaper">
 <div id="pre" aria-hidden="true">
   <div class="strip s1"></div><div class="strip s2"></div><div class="strip s3"></div><div class="strip s4"></div>
   <div class="in">
@@ -472,7 +474,7 @@ if(gl&&!reduce){
     float fy=n(q*.8+13.-w)*.7+bump*.5-.36;
     float cell=C;
     float sm=scr(uv,1.309,cell,fm),sc=scr(uv,.262,cell,fc),sy=scr(uv,0.,cell,fy);
-    vec3 col=vec3(.055,.055,.06)+vec3(1.,.18,.53)*sm*.34+vec3(0.,.9,1.)*sc*.17+vec3(1.,.9,0.)*sy*.1;
+    vec3 col=vec3(.945,.93,.894);col*=mix(vec3(1.),vec3(1.,.18,.53),sm*.5);col*=mix(vec3(1.),vec3(0.,.9,1.),sc*.38);col*=mix(vec3(1.),vec3(1.,.9,0.),sy*.45);
     gl_FragColor=vec4(col,1.);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);
@@ -635,7 +637,7 @@ function pxScroll(){const r=pxl.getBoundingClientRect(),tot=pxl.offsetHeight-inn
   fill.style.setProperty('--r',(e*142)+'%');
   pxw.forEach((w,i)=>{const o=Math.min(1,Math.max(0,q*pxw.length*1.15-i));w.style.opacity=.1+.9*o;w.style.transform=`translateY(${(1-o)*18}px)`});document.body.classList.toggle('onfill',e>.55&&r.bottom>innerHeight*.5)}
 
-function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{igScroll();plgScroll();pxScroll();tick=false})}
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{document.body.classList.toggle('onpaper',hero.getBoundingClientRect().bottom>60);igScroll();plgScroll();pxScroll();tick=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 document.fonts&&document.fonts.ready.then(onScroll);onScroll();
 })();
