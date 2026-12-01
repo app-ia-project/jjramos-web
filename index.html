@@ -111,6 +111,13 @@ a{color:inherit;text-decoration:none}
 .name i{display:inline-block;font-style:normal;transform:translateY(105%) rotate(7deg);opacity:0;transform-origin:0 100%;font-variation-settings:'wght' 900}
 .ready .name i{transform:none;opacity:1;transition:transform 1s cubic-bezier(.2,.9,.1,1) calc(var(--i)*70ms),opacity .4s calc(var(--i)*70ms)}
 .ready .name.live i{transition:none}
+/* sello / letterpress */
+.name{opacity:0}.ready .name{opacity:1}
+.name i,.ready .name i{transform:none;opacity:1;transition:none}
+.name .l.c,.name .l.y,.name .l.m{display:none}
+.name .l.k{color:var(--paper);-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 20 0 0 0 -6'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='9'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -.2'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 20 0 0 0 -6'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='9'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -.2'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");-webkit-mask-size:200px 200px,500px 500px;mask-size:200px 200px,500px 500px;-webkit-mask-composite:source-in;mask-composite:intersect}
+.name.stamp{animation:stamp .62s cubic-bezier(.2,.9,.2,1) both}
+@keyframes stamp{0%{transform:scale(1.2) rotate(-1.4deg);opacity:0}45%{transform:scale(.975) rotate(.3deg);opacity:1}68%{transform:scale(1.012)}100%{transform:none;opacity:1}}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(22px,3vw,40px);position:relative;z-index:2;opacity:0;transition:opacity 1s .9s}
 .ready .hero-foot{opacity:1}
 .hero-foot p{max-width:34ch;font-size:clamp(15px,1.3vw,19px);line-height:1.35}
@@ -281,7 +288,7 @@ noscript #pre{display:none}
   .plg .part .print{transition:none}
 }
 </style>
-<noscript><style>#pre{display:none}.name i,.hero-top,.hero-foot,.reg,.bar,.edtag{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>#pre{display:none}.name{opacity:1!important}.name i,.hero-top,.hero-foot,.reg,.bar,.edtag{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div id="pre" aria-hidden="true">
@@ -411,9 +418,11 @@ const name=$('#name'),hero=$('#hero');
 let locked=false;
 function setOff(x,y){name.style.setProperty('--mx',x);name.style.setProperty('--my',y)}
 hero.addEventListener('pointermove',e=>{if(locked||e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();setOff(((e.clientX-r.left)/r.width-.5)*46,((e.clientY-r.top)/r.height-.5)*30)});
-function toggle(){locked=!locked;name.classList.toggle('locked',locked)}
+function stamp(){name.classList.remove('stamp');void name.offsetWidth;name.classList.add('stamp')}
+function toggle(){stamp()}
 name.addEventListener('click',toggle);
-hoverCursor(name,'REGISTRAR');
+hoverCursor(name,'ESTAMPAR');
+{let wasOut=false;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(e.isIntersecting){if(wasOut&&root.classList.contains('ready'))stamp();wasOut=false}else wasOut=true},{threshold:.55}).observe(name)}
 if(!reduce){let t=0;(function wob(){if(!locked&&touch){t+=.012;setOff(Math.sin(t)*14,Math.cos(t*1.3)*9)}requestAnimationFrame(wob)})()}
 
 /* partir letras del nombre y del CTA */
@@ -496,7 +505,7 @@ if(gl&&!reduce){
 }
 
 /* preloader */
-function start(){root.classList.add('ready');setTimeout(()=>name.classList.add('live'),1900)}
+function start(){root.classList.add('ready');stamp();setTimeout(()=>name.classList.add('live'),1900)}
 const pre=$('#pre');
 if(reduce){pre.remove();start()}
 else{
