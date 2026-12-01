@@ -139,22 +139,6 @@ a{color:inherit;text-decoration:none}
 .man h3 .w.on{opacity:1}
 .man h3 .w.hl.on{color:var(--accent)}
 
-/* DEL PIXEL AL PAPEL */
-.pxl{height:170vh;position:relative}
-.pxl .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.pxl h2,.pxl .fill h2{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:min(14vw,280px);line-height:.82;letter-spacing:-.05em;text-align:center;white-space:nowrap}
-.pxl .fill{position:absolute;inset:0;display:grid;place-items:center;clip-path:circle(var(--r,0%) at 50% 50%);background:radial-gradient(circle,rgba(14,14,15,.22) 2px,transparent 2.6px) 0 0/14px 14px,var(--accent)}
-.pxl .fill h2{color:var(--ink)}
-.pxl .base{position:absolute;inset:0;display:grid;place-items:center}
-.pxl .base h2{color:var(--paper)}
-.pxl .base h2 span,.pxl .fill h2 span{display:block}
-.pxl .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;z-index:3;transition:color .25s}
-body.onfill .pxl .cap{color:var(--ink)}
-body.onfill .bar,body.onfill .spine,body.onfill .folio{color:var(--ink)}
-body.onfill .mbtn{color:var(--ink);border-color:rgba(14,14,15,.4)}
-body.onfill .mbtn i{background:var(--ink)}
-.pxl .pxgrid{position:absolute;inset:0;opacity:.35;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px}
-
 /* PLIEGOS: cada trabajo es un capitulo a pantalla completa */
 .plg{position:relative;height:190vh}
 .plg .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,60px);align-items:center;padding:calc(var(--pad)*2) var(--pad) calc(var(--pad)*1.4)}
@@ -290,7 +274,7 @@ noscript #pre{display:none}
 <div class="crop tl" aria-hidden="true"></div><div class="crop tr" aria-hidden="true"></div>
 <div class="crop bl" aria-hidden="true"></div><div class="crop br" aria-hidden="true"></div>
 <div class="spine" aria-hidden="true">JJ RAMOS — PORTAFOLIO — <b>PLIEGO Nº1</b> — MMXXVI</div>
-<div class="folio" aria-hidden="true"><b id="fpg">P.01</b><span id="flb">Portada</span><span>/ 12</span></div>
+<div class="folio" aria-hidden="true"><b id="fpg">P.01</b><span id="flb">Portada</span><span>/ 11</span></div>
 
 <header class="bar">
   <a href="#top" class="logo">JJ Ramos</a>
@@ -315,7 +299,7 @@ noscript #pre{display:none}
     <span class="row" aria-hidden="true"><span class="l c">RAMOS</span><span class="l y">RAMOS</span><span class="l m">RAMOS</span><span class="l k">RAMOS</span><span style="visibility:hidden">RAMOS</span></span>
   </h1>
   <div class="hero-foot">
-    <p>Diseño gráfico que <em>sale de la pantalla</em> y acaba impreso. Identidad, redes y producción, todo en la misma mesa.</p>
+    <p>Diseño gráfico que <em>sale de la pantalla</em> y acaba impreso. Identidad y producción, todo en la misma mesa.</p>
   </div>
 </section>
 
@@ -328,35 +312,25 @@ noscript #pre{display:none}
   <div class="mline"><span class="mnum">III</span><h3 data-ig>Diseñar, diseña cualquiera. <span class="hl">Comunicar es otra cosa.</span></h3></div>
 </section>
 
-<section class="pxl" id="pxl" aria-label="Del píxel al papel" data-pg="03" data-lb="Transición">
-  <div class="stick">
-    <div class="pxgrid"></div>
-    <div class="base"><h2><span>Del píxel</span><span>al papel</span></h2></div>
-    <div class="fill" id="pxfill"><h2><span>Del píxel</span><span>al papel</span></h2></div>
-    <div class="cap mono"><span>Sigue bajando</span><span>Pantalla → plancha → papel</span></div>
-  </div>
-</section>
-
 <div id="pliegos"></div>
 
-<section class="idx" id="indice" data-pg="10" data-lb="Índice">
+<section class="idx" id="indice" data-pg="09" data-lb="Índice">
   <h2>Todo<br><span>lo hecho</span></h2>
   <div id="list"></div>
   <div class="pv" id="pv"></div>
 </section>
 
-<section class="srv" id="oficio" data-pg="11" data-lb="Oficio">
+<section class="srv" id="oficio" data-pg="10" data-lb="Oficio">
   <div class="mono">Qué hago</div>
   <ul>
     <li class="rv"><b>Diseño gráfico</b><span>Cartelería, folletos, packaging y todo lo que acaba en papel, preparado para imprenta.</span></li>
     <li class="rv"><b>Identidad de marca</b><span>Logotipos y sistemas de marca con carácter, pensados para durar.</span></li>
     <li class="rv"><b>Diseño web</b><span>WordPress a medida: responsive, SEO amigable y fácil de mantener.</span></li>
     <li class="rv"><b>Tiendas online</b><span>E-commerce con Prestashop, diseño profesional listo para vender.</span></li>
-    <li class="rv"><b>Redes sociales</b><span>Contenido y estrategia con una línea gráfica constante, nada de plantillas.</span></li>
   </ul>
 </section>
 
-<section class="contact" id="colofon" data-pg="12" data-lb="Colofón">
+<section class="contact" id="colofon" data-pg="11" data-lb="Colofón">
   <div class="mono rv">Colofón</div>
   <p class="colophon rv">Esta edición la firma <b>Juan José Ramos</b>, técnico en <b>preimpresión en artes gráficas desde 2002</b>. Sevillano afincado en <b>Badajoz</b>, más de 15 años entre la pantalla y la plancha. Compuesta en <b>Archivo</b> y <b>Space Mono</b>, impresa en cuatricromía sobre pantalla. Los datos de contacto aún son de ejemplo.</p>
   <div class="mono rv">¿Tienes algo en mente?</div>
@@ -380,7 +354,7 @@ let ptrX=innerWidth*.5,ptrY=innerHeight*.5,ptrIn=false;
 addEventListener('pointermove',e=>{ptrX=e.clientX;ptrY=e.clientY;ptrIn=true},{passive:true});
 
 /* marquee */
-const words=['Diseño gráfico','Identidad de marca','Web WordPress','Tiendas online','Redes sociales','Badajoz'];
+const words=['Diseño gráfico','Identidad de marca','Web WordPress','Tiendas online','Badajoz'];
 $('#mq').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join('');
 
 /* cursor */
@@ -543,7 +517,7 @@ function photo(p){return `<img class="ph base" src="${p.img}" alt="" loading="la
 
 /* construir pliegos */
 const host=$('#pliegos');
-host.innerHTML=P.map((p,i)=>`<section class="plg" id="plg-${i}" data-pg="0${i+4}" data-lb="Pliego 0${i+1}">
+host.innerHTML=P.map((p,i)=>`<section class="plg" id="plg-${i}" data-pg="0${i+3}" data-lb="Pliego 0${i+1}">
   <div class="stage">
     <div class="bignum" aria-hidden="true">0${i+1}</div>
     <div class="pinfo">
@@ -560,7 +534,7 @@ host.innerHTML=P.map((p,i)=>`<section class="plg" id="plg-${i}" data-pg="0${i+4}
 
 /* menu indice */
 const menu=$('#menu'),mnav=$('#mnav');
-const items=[['01','Portada','#hero'],['02','Manifiesto','#manifiesto'],['03','Píxel → papel','#pxl'],...P.map((p,i)=>[`0${i+4}`,`Pliego 0${i+1}`,'#plg-'+i]),['10','Índice','#indice'],['11','Oficio','#oficio'],['12','Colofón','#colofon']];
+const items=[['01','Portada','#hero'],['02','Manifiesto','#manifiesto'],...P.map((p,i)=>[`0${i+3}`,`Pliego 0${i+1}`,'#plg-'+i]),['09','Índice','#indice'],['10','Oficio','#oficio'],['11','Colofón','#colofon']];
 mnav.innerHTML=items.map(([n,t,h])=>`<a class="mrow" href="${h}"><span class="mono">${n}</span><span>${t}</span><span class="arr">→</span></a>`).join('');
 const mopen=$('#mopen'),mclose=$('#mclose');
 function setMenu(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);root.classList.toggle('lock',o)}
@@ -607,12 +581,6 @@ if('IntersectionObserver' in window){
   plgs.forEach(g=>pio.observe(g));
 }else plgs.forEach(g=>g.classList.add('on'));
 
-/* pixel -> papel */
-const pxl=$('#pxl'),fill=$('#pxfill');
-function pxScroll(){const r=pxl.getBoundingClientRect(),tot=pxl.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
-  const q=Math.min(1,Math.max(0,(p-.05)/.55)),e=1-Math.pow(1-q,3);
-  fill.style.setProperty('--r',(e*142)+'%');document.body.classList.toggle('onfill',e>.55&&r.bottom>innerHeight*.5)}
-
 /* reveals */
 if('IntersectionObserver' in window){
   const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rv.unobserve(e.target)}}),{threshold:.2});
@@ -621,7 +589,7 @@ if('IntersectionObserver' in window){
 
 /* loop de scroll */
 let tick=false;
-function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{igScroll();plgScroll();pxScroll();tick=false})}
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{igScroll();plgScroll();tick=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 document.fonts&&document.fonts.ready.then(onScroll);onScroll();
 })();
