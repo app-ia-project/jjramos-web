@@ -158,6 +158,11 @@ body.onfill .pxl .cap{color:var(--ink)}
 body.onfill .bar,body.onfill .spine,body.onfill .folio{color:var(--ink)}
 body.onfill .mbtn{color:var(--ink);border-color:rgba(14,14,15,.4)}
 body.onfill .mbtn i{background:var(--ink)}
+.pxl .pt{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,34px);padding:0 var(--pad)}
+.pxl .pt h2{font-size:min(12.5vw,250px)}
+.pxl .pt p{font-family:var(--mono);font-size:clamp(11px,1.3vw,16px);letter-spacing:.14em;text-transform:uppercase;text-align:center;max-width:30ch;line-height:1.6}
+.pxl .base .pt p{color:var(--mute)}
+.pxl .fill .pt p{color:var(--ink)}
 .pxl .pxgrid{position:absolute;inset:0;opacity:.35;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px}
 
 /* PLIEGOS: cada trabajo es un capitulo a pantalla completa */
@@ -333,11 +338,11 @@ noscript #pre{display:none}
   <div class="mline"><span class="mnum">III</span><h3 data-ig>«Si haces algo bien, <span class="hl">durará para siempre</span>.»<span class="who">Massimo Vignelli</span></h3></div>
 </section>
 
-<section class="pxl" id="pxl" aria-label="Del boceto al impreso" data-pg="03" data-lb="Transición">
+<section class="pxl" id="pxl" aria-label="En píxel o en papel" data-pg="03" data-lb="Transición">
   <div class="stick">
     <div class="pxgrid"></div>
-    <div class="base"></div>
-    <div class="fill" id="pxfill"></div>
+    <div class="base"><div class="pt"><h2><span>En píxel</span><span>o en papel</span></h2><p>El buen diseño gráfico no entiende de soportes.</p></div></div>
+    <div class="fill" id="pxfill"><div class="pt"><h2><span>En píxel</span><span>o en papel</span></h2><p>El buen diseño gráfico no entiende de soportes.</p></div></div>
     <div class="cap mono"><span>Sigue bajando</span><span>Boceto → plancha → impreso</span></div>
   </div>
 </section>
