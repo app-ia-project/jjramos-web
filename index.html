@@ -498,21 +498,18 @@ addEventListener('resize',go);
 const inkRows=$$('#name .row > span:last-child');
 const svgns='http://www.w3.org/2000/svg',isvg=document.createElementNS(svgns,'svg');
 isvg.setAttribute('aria-hidden','true');isvg.style.cssText='position:absolute;width:0;height:0;pointer-events:none';
-isvg.innerHTML='<filter id="inkf" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" id="inkd" result="d"/><feGaussianBlur in="d" stdDeviation="0" id="inkb"/></filter>';
+isvg.innerHTML='<filter id="inkf" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" id="inkd" result="d"/><feGaussianBlur in="d" stdDeviation="0" id="inkb"/></filter>';
 document.body.appendChild(isvg);
 const inkd=isvg.querySelector('#inkd'),inkb=isvg.querySelector('#inkb');
 inkRows.forEach(s=>{s.style.filter='url(#inkf)'});
-let isv=0,ily=scrollY,it0=0;
-addEventListener('scroll',()=>{isv=Math.min(1,isv+Math.abs(scrollY-ily)*.005);ily=scrollY},{passive:true});
-(function inkLoop(now){requestAnimationFrame(inkLoop);
-  if(reduce)return;
+let it0=0,idone=false;
+(function inkLoop(now){if(idone)return;requestAnimationFrame(inkLoop);
+  if(reduce){inkRows.forEach(s=>{s.style.filter=''});idone=true;return}
   if(!root.classList.contains('ready'))return;
   if(!it0)it0=now;
-  const k=Math.min(1,(now-it0)/1700),rev=1-Math.pow(1-k,3);
-  const sc=(1-rev)*26+isv*9,bl=(1-rev)*2.4+isv*.9;
-  inkd.setAttribute('scale',sc.toFixed(2));inkb.setAttribute('stdDeviation',bl.toFixed(2));
-  isv*=.9;if(isv<.002)isv=0;
-  if(k>=1&&!isv&&sc<.01&&bl<.01){inkd.setAttribute('scale','0');inkb.setAttribute('stdDeviation','0')}
+  const k=Math.min(1,(now-it0)/3500),rev=1-Math.pow(1-k,3);
+  inkd.setAttribute('scale',((1-rev)*42).toFixed(2));inkb.setAttribute('stdDeviation',((1-rev)*3.4).toFixed(2));
+  if(k>=1){inkRows.forEach(s=>{s.style.filter=''});idone=true}
 })(0);
 }
 
