@@ -413,7 +413,9 @@ hoverCursor(mail,'ESCRIBIR');
 $$('[data-ig] h3, h3[data-ig]').forEach(()=>{});
 const igLines=$$('h3[data-ig]');
 igLines.forEach(h=>{
-  const out=[];h.childNodes.forEach(n=>{const hl=n.nodeType===1&&n.classList.contains('hl');
+  const out=[];h.childNodes.forEach(n=>{
+    if(n.nodeType===1&&n.classList.contains('who')){out.push(n.outerHTML);return}
+    const hl=n.nodeType===1&&n.classList.contains('hl');
     n.textContent.split(/(\s+)/).forEach(p=>{if(!p.trim()){out.push(' ');return}out.push(`<span class="w${hl?' hl':''}">${p}</span>`)})});
   h.innerHTML=out.join('');
 });
