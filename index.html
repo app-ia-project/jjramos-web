@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JJ RAMOS — Pliego Nº1</title>
-<meta name="description" content="JJ Ramos. Diseño gráfico, identidad, web y redes desde Badajoz. Portafolio en edición limitada.">
+<title>JJRAMOS — Pliego Nº1</title>
+<meta name="description" content="JJRAMOS. Diseño gráfico, identidad, web y tiendas online desde Badajoz. Portafolio en edición limitada.">
 <meta name="theme-color" content="#0e0e0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +114,9 @@ a{color:inherit;text-decoration:none}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(22px,3vw,40px);position:relative;z-index:2;opacity:0;transition:opacity 1s .9s}
 .ready .hero-foot{opacity:1}
 .hero-foot p{max-width:34ch;font-size:clamp(15px,1.3vw,19px);line-height:1.35}
+.hero-foot p.quote{font-size:clamp(17px,1.5vw,22px);font-style:italic}
+.hero-foot .cite{display:block;margin-top:10px;font:700 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.hero-foot .cite::before{content:"\2014\00a0"}
 .hero-foot p em{font-style:normal;color:var(--accent)}
 .lock{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:12px 16px;border-radius:99px;display:flex;gap:10px;align-items:center;background:transparent;color:var(--paper);transition:background .25s,color .25s,border-color .25s}
 .lock:hover,.name.locked~.hero-foot .lock{background:var(--accent);color:var(--ink);border-color:var(--accent)}
@@ -135,6 +138,8 @@ a{color:inherit;text-decoration:none}
 .man .mline:last-child{border-bottom:1px solid var(--line)}
 .man .mnum{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent)}
 .man h3{font-weight:800;font-size:clamp(26px,4.8vw,76px);line-height:1.02;letter-spacing:-.035em;max-width:22ch}
+.man .who{display:block;margin-top:14px;font:700 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.man .who::before{content:"\2014\00a0";color:var(--accent)}
 .man h3 .w{display:inline-block;opacity:.14;transition:opacity .4s,color .4s}
 .man h3 .w.on{opacity:1}
 .man h3 .w.hl.on{color:var(--accent)}
@@ -261,7 +266,7 @@ noscript #pre{display:none}
 <div id="pre" aria-hidden="true">
   <div class="strip s1"></div><div class="strip s2"></div><div class="strip s3"></div><div class="strip s4"></div>
   <div class="in">
-    <div class="top mono"><span>JJ Ramos · Pliego Nº1</span><span>Preparando plancha</span></div>
+    <div class="top mono"><span>JJRAMOS · Pliego Nº1</span><span>Preparando plancha</span></div>
     <div class="pn" id="pnum">000</div>
     <div class="mid">
       <div class="plates"><b data-c="c">C</b><b data-c="m">M</b><b data-c="y">Y</b><b data-c="k">K</b></div>
@@ -273,18 +278,18 @@ noscript #pre{display:none}
 <div class="cur" id="cur"><span id="curt">VER</span></div>
 <div class="crop tl" aria-hidden="true"></div><div class="crop tr" aria-hidden="true"></div>
 <div class="crop bl" aria-hidden="true"></div><div class="crop br" aria-hidden="true"></div>
-<div class="spine" aria-hidden="true">JJ RAMOS — PORTAFOLIO — <b>PLIEGO Nº1</b> — MMXXVI</div>
+<div class="spine" aria-hidden="true">JJRAMOS — PORTAFOLIO — <b>PLIEGO Nº1</b> — MMXXVI</div>
 <div class="folio" aria-hidden="true"><b id="fpg">P.01</b><span id="flb">Portada</span><span>/ 11</span></div>
 
 <header class="bar">
-  <a href="#top" class="logo">JJ Ramos</a>
+  <a href="#top" class="logo">JJRAMOS</a>
   <button class="mbtn" id="mopen" type="button"><i></i>Índice</button>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <div class="mtop"><span class="mono">Índice del pliego</span><button class="close" id="mclose" type="button">Cerrar ✕</button></div>
   <nav id="mnav"></nav>
-  <div class="mbot mono"><span>JJ Ramos · Diseño + Imprenta</span><span>Extremadura, España</span><span>Contenido real · lanzapro.net</span></div>
+  <div class="mbot mono"><span>JJRAMOS · Diseño + Imprenta</span><span>Badajoz, Extremadura, España</span><span>Contenido real · lanzapro.net</span></div>
 </div>
 
 <main id="top">
@@ -292,24 +297,24 @@ noscript #pre{display:none}
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="reg tl"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="8"/><path d="M17 0v34M0 17h34"/></svg></div>
   <div class="reg tr"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="8"/><path d="M17 0v34M0 17h34"/></svg></div>
-  <div class="hero-top mono"><span class="dot"></span><b>Disponible</b> para proyectos<br>Extremadura, España · <span class="clock" id="clock">--:--</span></div>
+  <div class="hero-top mono"><span class="dot"></span><b>Disponible</b> para proyectos<br>Badajoz, Extremadura, España · <span class="clock" id="clock">--:--</span></div>
   <div class="edtag mono">Edición Nº1 · 2026 · Tirada única</div>
-  <h1 class="name" id="name" aria-label="JJ Ramos">
+  <h1 class="name" id="name" aria-label="JJRAMOS">
     <span class="row" aria-hidden="true"><span class="l c">JJ</span><span class="l y">JJ</span><span class="l m">JJ</span><span class="l k">JJ</span><span style="visibility:hidden">JJ</span></span>
     <span class="row" aria-hidden="true"><span class="l c">RAMOS</span><span class="l y">RAMOS</span><span class="l m">RAMOS</span><span class="l k">RAMOS</span><span style="visibility:hidden">RAMOS</span></span>
   </h1>
   <div class="hero-foot">
-    <p>Diseño gráfico que <em>sale de la pantalla</em> y acaba impreso. Identidad y producción, todo en la misma mesa.</p>
+    <p class="quote">«El diseño es el <em>embajador silencioso</em> de tu marca.»<span class="cite">Paul Rand</span></p>
   </div>
 </section>
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
 <section class="man" id="manifiesto" data-pg="02" data-lb="Manifiesto">
-  <div class="mhead mono rv"><span>Manifiesto</span><span>Tres verdades</span></div>
-  <div class="mline"><span class="mnum">I</span><h3 data-ig>Donde todo destaca, <span class="hl">nada destaca.</span></h3></div>
-  <div class="mline"><span class="mnum">II</span><h3 data-ig>Un buen diseño se entiende <span class="hl">antes de leerse.</span></h3></div>
-  <div class="mline"><span class="mnum">III</span><h3 data-ig>Diseñar, diseña cualquiera. <span class="hl">Comunicar es otra cosa.</span></h3></div>
+  <div class="mhead mono rv"><span>Manifiesto</span><span>Tres maestros</span></div>
+  <div class="mline"><span class="mnum">I</span><h3 data-ig>«El diseño es <span class="hl">pensamiento hecho visual</span>.»<span class="who">Saul Bass</span></h3></div>
+  <div class="mline"><span class="mnum">II</span><h3 data-ig>«Diseño sin contenido no es diseño, <span class="hl">es decoración</span>.»<span class="who">Jeffrey Zeldman</span></h3></div>
+  <div class="mline"><span class="mnum">III</span><h3 data-ig>«Si haces algo bien, <span class="hl">durará para siempre</span>.»<span class="who">Massimo Vignelli</span></h3></div>
 </section>
 
 <div id="pliegos"></div>
@@ -340,7 +345,7 @@ noscript #pre{display:none}
     <a href="#">Instagram</a>
     <a href="#">WhatsApp</a>
   </div>
-  <footer class="mono"><span>© 2026 JJ Ramos · jjramos.com</span><span>Trabajos reales · antes en lanzapro.net</span><a href="#top">Subir ↑</a></footer>
+  <footer class="mono"><span>© 2026 JJRAMOS · jjramos.com</span><span>Trabajos reales · antes en lanzapro.net</span><a href="#top">Subir ↑</a></footer>
 </section>
 </main>
 
