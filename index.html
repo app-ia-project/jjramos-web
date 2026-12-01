@@ -99,14 +99,14 @@ a{color:inherit;text-decoration:none}
 .hero-top .clock{color:var(--paper)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.2}}
-.name{position:relative;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.78;letter-spacing:-.045em;font-size:min(18.6vw,420px);margin-left:-.04em;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.name{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.78;letter-spacing:-.045em;font-size:min(34vw,560px);user-select:none;-webkit-user-select:none;touch-action:manipulation;pointer-events:none}
 .name .row{display:block;position:relative;white-space:nowrap}
 .name .l{position:absolute;inset:0;display:block}
 .name .l.c{color:#00e5ff;transform:translate(calc(var(--mx,0)*-1px - .018em),.012em)}
 .name .l.y{color:#ffe600;transform:translate(calc(var(--mx,0)*1px + .02em),calc(var(--my,0)*-1px - .012em))}
 .name .l.m{color:var(--accent);transform:translate(calc(var(--my,0)*1px),calc(var(--mx,0)*1px*.5))}
 .name .l.c,.name .l.y,.name .l.m,.name .l.k{display:none}
-#htn{position:absolute;left:-.06em;top:-.12em;width:calc(100% + .12em);height:calc(100% + .24em);pointer-events:none;z-index:3;display:block}
+#htn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block}
 .name .l{transition:transform .7s cubic-bezier(.2,.9,.1,1)}
 .name.locked .l.c,.name.locked .l.y,.name.locked .l.m{transform:translate(0,0)}
 .name i{display:inline-block;font-style:normal;transform:translateY(105%) rotate(7deg);opacity:0;transform-origin:0 100%;font-variation-settings:'wght' 900}
@@ -465,18 +465,18 @@ function draw(now){
   if(!okLayout)return;
   if(!tReady)tReady=now;
   const k=Math.min(1,(now-tReady)/1500),ramp=reduce?1:1-Math.pow(1-k,3);
-  hx.setTransform(dpr,0,0,dpr,0,0);hx.clearRect(0,0,W,H);hx.fillStyle='#f1ede4';
+  hx.setTransform(dpr,0,0,dpr,0,0);hx.clearRect(0,0,W,H);hx.fillStyle='rgba(241,237,228,.17)';
   let lx,ly;
   if(touch||!ptrIn){const t=now/1000;lx=W*(.5+.42*Math.sin(t*.6));ly=H*(.5+.3*Math.cos(t*.5))}
   else{const r=hc.getBoundingClientRect();lx=ptrX-r.left;ly=ptrY-r.top}
-  const ang=.2618+scrollY*.0012+sv*.5,ca=Math.cos(ang),sa=Math.sin(ang),dg=Math.hypot(W,H),pulse=1+sv*.25;
+  const ang=.2618+scrollY*.0009+sv*.3,ca=Math.cos(ang),sa=Math.sin(ang),dg=Math.hypot(W,H),pulse=1+sv*.12;
   const R0=cell*.62*ramp*pulse,cx=W/2,cy=H/2,n=Math.ceil(dg/cell/2)+1,e=cell*.3,nd=W*.6;
   hx.beginPath();
   for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){
     const u=a*cell,v=b*cell,x=cx+u*ca-v*sa,y=cy+u*sa+v*ca;
     if(x<-cell||y<-cell||x>W+cell||y>H+cell)continue;
     const c=(cov(x,y)+cov(x-e,y)+cov(x+e,y)+cov(x,y-e)+cov(x,y+e))/5;if(c<.05)continue;
-    const sh=Math.max(.4,Math.min(1,1.15-1.1*Math.hypot(x-lx,y-ly)/nd));
+    const sh=Math.max(.55,Math.min(1,1.08-.75*Math.hypot(x-lx,y-ly)/nd));
     const r=R0*Math.sqrt(c)*(.35+.65*sh);if(r<.25)continue;
     hx.moveTo(x+r,y);hx.arc(x,y,r,0,6.2832)}
   hx.fill();sv*=.92;if(sv<.002)sv=0;
@@ -695,4 +695,5 @@ document.fonts&&document.fonts.ready.then(onScroll);onScroll();
 </script>
 </body>
 </html>
+
 
