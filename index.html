@@ -75,12 +75,14 @@ a{color:inherit;text-decoration:none}
 .menu .mbot .mono{opacity:.7}
 
 /* cursor */
-.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);z-index:95;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .2s;opacity:0}
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);z-index:130;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .2s;opacity:0}
 .cur.on{opacity:1}
 .cur.big{width:84px;height:84px}
 .cur span{position:absolute;inset:0;display:grid;place-items:center;font:700 10px var(--mono);color:var(--ink);letter-spacing:.06em;opacity:0;transition:opacity .2s}
 .cur.big span{opacity:1}
-.cur.c2,.cur.y2{width:12px;height:12px;mix-blend-mode:screen;z-index:94}
+.cur.c2,.cur.y2{width:12px;height:12px;mix-blend-mode:screen;z-index:129}
+.lock .cur,.lock .cur.c2,.lock .cur.y2{background:var(--ink);mix-blend-mode:normal}
+.lock .cur.big span{color:var(--accent)}
 .cur.c2{background:#00e5ff}.cur.y2{background:#ffe600}
 .cur.c2.big,.cur.y2.big{width:84px;height:84px;opacity:0}
 @media (hover:none){.cur{display:none}}
