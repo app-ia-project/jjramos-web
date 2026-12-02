@@ -12,7 +12,7 @@
 <style>
 :root{
   /* === CAMBIA EL COLOR DE LA WEB AQUI === */
-  --accent:#ff2e88;
+  --accent:#c8ff00;
   --ink:#0e0e0f;
   --paper:#f1ede4;
   --mute:#8d8a83;
@@ -102,9 +102,9 @@ a{color:inherit;text-decoration:none}
 .name{position:relative;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.78;letter-spacing:-.045em;font-size:min(18.6vw,420px);margin-left:-.04em;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .name .row{display:block;position:relative;white-space:nowrap}
 .name .l{position:absolute;inset:0;display:block}
-.name .l.c{color:#00e5ff;transform:translate(calc(var(--mx,0)*-1px - .018em),.012em)}
-.name .l.y{color:#ffe600;transform:translate(calc(var(--mx,0)*1px + .02em),calc(var(--my,0)*-1px - .012em))}
-.name .l.m{color:var(--accent);transform:translate(calc(var(--my,0)*1px),calc(var(--mx,0)*1px*.5))}
+.name .l.c{color:#00e5ff;mix-blend-mode:screen;transform:translate(calc(var(--mx,0)*-1px - .018em),.012em)}
+.name .l.y{color:#ffe600;mix-blend-mode:screen;transform:translate(calc(var(--mx,0)*1px + .02em),calc(var(--my,0)*-1px - .012em))}
+.name .l.m{color:#ff2e88;mix-blend-mode:screen;transform:translate(calc(var(--my,0)*1px),calc(var(--mx,0)*1px*.5))}
 .name .l.c,.name .l.y,.name .l.m,.name .l.k{display:none}
 .name .row>span:last-child{visibility:visible!important;color:#fff}
 
@@ -247,7 +247,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 #pre{position:fixed;inset:0;z-index:200;pointer-events:none}
 #pre{color:#0e0e0f}
 #pre .strip{position:absolute;top:0;bottom:0;width:25.2%;background:#f1ede4;transition:transform .95s cubic-bezier(.76,0,.2,1);border-bottom:6px solid transparent}
-#pre .s1{left:0;border-color:#00e5ff}#pre .s2{left:25%;border-color:var(--accent)}#pre .s3{left:50%;border-color:#ffe600}#pre .s4{left:75%;border-color:#0e0e0f}
+#pre .s1{left:0;border-color:#00e5ff}#pre .s2{left:25%;border-color:#ff2e88}#pre .s3{left:50%;border-color:#ffe600}#pre .s4{left:75%;border-color:#0e0e0f}
 #pre.done .strip{transform:translateY(-101%)}
 #pre.done .s2{transition-delay:.08s}#pre.done .s3{transition-delay:.16s}#pre.done .s4{transition-delay:.24s}
 #pre .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);transition:opacity .35s,transform .6s}
@@ -444,6 +444,24 @@ if('IntersectionObserver' in window){
 })(0);
 hoverCursor(mail,'ESCRIBIR');
 
+/* registro CMYK: las placas se descuadran y vuelven a calzar */
+{
+const nameElReg=$('#name');
+let regT=0;
+function regGo(){
+  if(reduce)return;
+  const now=performance.now();if(now-regT<1500)return;regT=now;
+  const gs=[['c',-7,5],['y',6,-4],['m',5,6]].map(([k,x,y])=>[Array.from(nameElReg.querySelectorAll('.l.'+k)),x,y]);
+  gs.forEach(([els,x,y])=>els.forEach(el=>{el.style.transition='none';el.style.display='block';el.style.visibility='visible';el.style.opacity='1';el.style.transform=`translate(${x}px,${y}px)`}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    gs.forEach(([els])=>els.forEach(el=>{el.style.transition='transform .85s cubic-bezier(.2,.9,.25,1),opacity .45s .85s';el.style.transform='translate(0px,0px)';el.style.opacity='0'}));
+    setTimeout(()=>gs.forEach(([els])=>els.forEach(el=>{el.style.display='none'})),1450);
+  }));
+}
+nameElReg.addEventListener('click',regGo);
+$$('.reg').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',regGo);hoverCursor(r,'REGISTRAR')});
+}
+
 /* nombre: extrusion 3D (base hit-the-floor mejorada, luz en bucle) */
 {
 const spans3=$$('#name .row > span:last-child');
@@ -579,7 +597,7 @@ if(gl&&!reduce){
     float fy=n(q*.8+13.-w)*.7+bump*.5-.36;
     float cell=C;
     float sm=scr(uv,1.309,cell,fm),sc=scr(uv,.262,cell,fc),sy=scr(uv,0.,cell,fy);
-    vec3 col=vec3(.055,.055,.06)+vec3(1.,.18,.53)*sm*.34+vec3(0.,.9,1.)*sc*.17+vec3(1.,.9,0.)*sy*.1;
+    vec3 col=vec3(.055,.055,.06)+vec3(.78,1.,0.)*sm*.34+vec3(0.,.9,1.)*sc*.17+vec3(1.,.9,0.)*sy*.1;
     gl_FragColor=vec4(col,1.);}`;
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);
