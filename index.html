@@ -435,12 +435,18 @@ if('IntersectionObserver' in window){
 }
 (function loop2(now){requestAnimationFrame(loop2);
   if(reduce||!root.classList.contains('ready'))return;
-  if(heroVisible){
-    if(touch){const t=now/1000,r=name.getBoundingClientRect();prox(sizers,r.left+r.width*(.5+.5*Math.sin(t*.9)),r.top+r.height*.5,r.width*.18,420)}
-    else if(ptrIn)prox(sizers,ptrX,ptrY,Math.min(260,innerWidth*.16),380)}
   if(contactVisible&&!touch&&ptrIn)prox(mailI,ptrX,ptrY,240,420);
 })(0);
 hoverCursor(mail,'ESCRIBIR');
+
+/* nombre: ola de peso (bucle continuo) */
+if(!reduce){let wt0=0;(function wave(now){requestAnimationFrame(wave);
+  if(!root.classList.contains('ready'))return;
+  if(!wt0)wt0=now;
+  if(typeof heroVisible!=='undefined'&&!heroVisible)return;
+  const t=(now-wt0)/1000;
+  sizers.forEach((el,i)=>{const w=640+260*Math.sin(t*2.1-i*.55);el.style.fontVariationSettings=`'wght' ${w.toFixed(0)}`});
+})(0)}
 
 /* nombre: tramado de semitonos */
 {
@@ -491,29 +497,6 @@ let lastT=0;
 const go=()=>{layout()};
 (document.fonts&&document.fonts.load?document.fonts.load('900 100px Archivo').then(()=>document.fonts.ready):Promise.resolve()).then(()=>{go();setTimeout(go,400);setTimeout(go,2200)});
 addEventListener('resize',go);
-}
-
-/* nombre: mancha de tinta (ink bleed) en bucle */
-{
-const inkRows=$$('#name .row > span:last-child');
-const svgns='http://www.w3.org/2000/svg',isvg=document.createElementNS(svgns,'svg');
-isvg.setAttribute('aria-hidden','true');isvg.style.cssText='position:absolute;width:0;height:0;pointer-events:none';
-isvg.innerHTML='<filter id="inkf" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" id="inkd" result="d"/><feGaussianBlur in="d" stdDeviation="0" id="inkb"/></filter>';
-document.body.appendChild(isvg);
-const inkd=isvg.querySelector('#inkd'),inkb=isvg.querySelector('#inkb');
-inkRows.forEach(s=>{s.style.filter='url(#inkf)'});
-let it0=0;
-(function inkLoop(now){requestAnimationFrame(inkLoop);
-  if(reduce)return;
-  if(!root.classList.contains('ready'))return;
-  if(!it0)it0=now;
-  const ph=((now-it0)%9000)/9000;let a;
-  if(ph<.36){const u=ph/.36;a=u*u*(3-2*u)}
-  else if(ph<.44)a=1;
-  else if(ph<.8){const u=(ph-.44)/.36;a=1-u*u*(3-2*u)}
-  else a=0;
-  inkd.setAttribute('scale',(a*42).toFixed(2));inkb.setAttribute('stdDeviation',(a*3.4).toFixed(2));
-})(0);
 }
 
 /* manifiesto: palabras que se encienden */
