@@ -450,13 +450,13 @@ const nameElReg=$('#name');
 let regT=0;
 function regGo(){
   if(reduce)return;
-  const now=performance.now();if(now-regT<1500)return;regT=now;
-  const gs=[['c',-7,5],['y',6,-4],['m',5,6]].map(([k,x,y])=>[Array.from(nameElReg.querySelectorAll('.l.'+k)),x,y]);
+  const now=performance.now();if(now-regT<2300)return;regT=now;
+  const gs=[['c',-11,7],['y',9,-6],['m',8,9]].map(([k,x,y])=>[Array.from(nameElReg.querySelectorAll('.l.'+k)),x,y]);
   gs.forEach(([els,x,y])=>els.forEach(el=>{el.style.transition='none';el.style.display='block';el.style.visibility='visible';el.style.opacity='1';el.style.transform=`translate(${x}px,${y}px)`}));
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    gs.forEach(([els])=>els.forEach(el=>{el.style.transition='transform .85s cubic-bezier(.2,.9,.25,1),opacity .45s .85s';el.style.transform='translate(0px,0px)';el.style.opacity='0'}));
-    setTimeout(()=>gs.forEach(([els])=>els.forEach(el=>{el.style.display='none'})),1450);
-  }));
+  setTimeout(()=>{
+    gs.forEach(([els])=>els.forEach(el=>{el.style.transition='transform 1s cubic-bezier(.25,.8,.25,1),opacity .5s 1.1s';el.style.transform='translate(0px,0px)';el.style.opacity='0'}));
+    setTimeout(()=>gs.forEach(([els])=>els.forEach(el=>{el.style.display='none'})),1700);
+  },450);
 }
 nameElReg.addEventListener('click',regGo);
 $$('.reg').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',regGo);hoverCursor(r,'REGISTRAR')});
