@@ -224,6 +224,9 @@ body.onfill .pxl .quote{color:var(--ink)}
 /* COLOFON */
 .contact{padding:clamp(90px,12vw,200px) var(--pad) var(--pad);position:relative;overflow:hidden}
 .contact .mono{color:var(--mute)}
+.firma{color:var(--paper);width:min(72vw,400px);margin:6px 0 clamp(26px,4vw,50px)}
+.firma svg{width:100%;height:auto;display:block;overflow:visible}
+.firma:has(svg:empty){display:none}
 .colophon{max-width:64ch;color:var(--mute);font-family:var(--mono);font-size:12px;letter-spacing:.04em;line-height:2;text-transform:uppercase;margin:18px 0 clamp(30px,5vw,60px)}
 .colophon b{color:var(--paper);font-weight:700}
 .contact a.big{display:block;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:min(11.4vw,260px);line-height:.8;letter-spacing:-.05em;margin:0 0 clamp(30px,5vw,70px) -.03em;transition:color .25s}
@@ -372,6 +375,7 @@ noscript #pre{display:none}
 <section class="contact" id="colofon" data-pg="12" data-lb="Colofón">
   <div class="mono rv">Colofón</div>
   <p class="colophon rv">Esta edición la firma <b>Juan José Ramos</b>, técnico en <b>preimpresión en artes gráficas desde 2002</b>. Sevillano afincado en <b>Badajoz</b>, más de 15 años entre la pantalla y la plancha. Compuesta en <b>Archivo</b> y <b>Space Mono</b>, impresa en cuatricromía sobre pantalla. Los datos de contacto aún son de ejemplo.</p>
+  <div class="firma rv" id="firma"><svg viewBox="0 0 600 220" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Firma de Juan José Ramos"></svg></div>
   <div class="mono rv">¿Tienes algo en mente?</div>
   <a class="big" href="mailto:hola@jjramos.com" id="mail">Hablamos</a>
   <div class="links mono">
@@ -464,6 +468,31 @@ let t3=0;
   const css=sh.join(',');
   spans3.forEach(s=>s.style.textShadow=css);
 })(0);
+}
+
+/* firma manuscrita: trazo que se dibuja en bucle */
+{
+const fsvg=$('#firma svg');
+if(fsvg){
+let ft0=0;
+(function floop(now){requestAnimationFrame(floop);
+  if(reduce)return;
+  if(typeof heroVisible!=='undefined'&&!heroVisible&&scrollY<innerHeight)return;
+  const ps=Array.from(fsvg.querySelectorAll('path'));
+  if(!ps.length){ft0=0;return}
+  if(ps.some(p=>!p.dataset.len)){ps.forEach(p=>{const L=p.getTotalLength();p.dataset.len=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});ft0=0}
+  if(!ft0)ft0=now;
+  const tot=ps.reduce((a,p)=>a+(+p.dataset.len||0),0)||1;
+  const DRAW=3400,HOLD=2300,OUT=700,T=DRAW+HOLD+OUT;
+  const t=(now-ft0)%T;
+  if(t<DRAW){fsvg.style.opacity=1;let acc=0;
+    ps.forEach(p=>{const L=+p.dataset.len||0,w=L/tot*DRAW;
+      const lt=w>0?Math.min(Math.max(t-acc,0),w):0;acc+=w;
+      p.style.strokeDashoffset=w>0?L*(1-lt/w):0})}
+  else if(t<DRAW+HOLD){ps.forEach(p=>p.style.strokeDashoffset=0);fsvg.style.opacity=1}
+  else{fsvg.style.opacity=1-(t-DRAW-HOLD)/OUT}
+})(0);
+}
 }
 
 /* nombre: tramado de semitonos */
