@@ -445,7 +445,7 @@ if(!reduce){let wt0=0;(function wave(now){requestAnimationFrame(wave);
   if(!wt0)wt0=now;
   if(typeof heroVisible!=='undefined'&&!heroVisible)return;
   const t=(now-wt0)/1000;
-  sizers.forEach((el,i)=>{const w=640+260*Math.sin(t*2.1-i*.55);el.style.fontVariationSettings=`'wght' ${w.toFixed(0)}`});
+  sizers.forEach((el,i)=>{const w=610+290*Math.sin(t*2.1-i*.7);el.style.fontVariationSettings=`'wght' ${w.toFixed(0)}`});
 })(0)}
 
 /* nombre: tramado de semitonos */
