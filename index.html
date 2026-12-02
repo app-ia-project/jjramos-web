@@ -443,7 +443,7 @@ hoverCursor(mail,'ESCRIBIR');
 /* nombre: contorno brillante (luz en bucle) */
 {
 const nameEl=$('#name');
-const grows=$$('#name .row').map(row=>{const g=row.lastElementChild.cloneNode(true);g.className='l g';g.setAttribute('aria-hidden','true');row.insertBefore(g,row.lastElementChild);return g});
+const grows=$$('#name .row').map(row=>{const g=row.lastElementChild.cloneNode(true);g.className='l g';g.setAttribute('aria-hidden','true');g.style.visibility='visible';row.insertBefore(g,row.lastElementChild);return g});
 const perim=(u,W,H)=>{u=((u%1)+1)%1;const P=2*(W+H);let d=u*P;
   if(d<W)return[d,0];d-=W;if(d<H)return[W,d];d-=H;if(d<W)return[W-d,H];d-=W;return[0,H-d]};
 let gt0=0;
