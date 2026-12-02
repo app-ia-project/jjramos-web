@@ -208,6 +208,10 @@ body.onfill .pxl .quote{color:var(--ink)}
 .pfh{padding:clamp(90px,12vw,180px) var(--pad) 0}
 .idx h2,.pfh h2{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.86;letter-spacing:-.04em;margin-bottom:clamp(30px,5vw,70px)}
 .idx h2 span,.pfh h2 span{color:var(--accent)}
+.pfh h2{font-size:clamp(46px,10.5vw,172px);margin-bottom:clamp(36px,6vw,84px)}
+.pfh h2 span{display:block}
+.pfh h2 .out{color:transparent;-webkit-text-stroke:max(1.2px,.16vw) var(--paper)}
+.pfh h2 .d1{margin-left:clamp(14px,5vw,110px);transition-delay:.12s}
 .irow{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:clamp(16px,2vw,28px) 0;border-top:1px solid var(--line)}
 .irow .t{font-weight:800;font-stretch:112%;font-size:clamp(22px,4.2vw,64px);letter-spacing:-.035em;line-height:1;text-transform:uppercase;transition:transform .4s cubic-bezier(.2,.9,.1,1),color .3s}
 .irow .mono{color:var(--mute)}
@@ -366,7 +370,7 @@ noscript #pre{display:none}
 
 <div class="pfh">
   <div class="mono rv">Portafolio</div>
-  <h2 class="rv">De la idea<br><span>a la realidad</span></h2>
+  <h2><span class="out rv">De la idea</span><span class="rv d1">a la realidad</span></h2>
 </div>
 
 <div id="pliegos"></div>
