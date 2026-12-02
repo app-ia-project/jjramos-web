@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}
 .name .l.m{color:var(--accent);transform:translate(calc(var(--my,0)*1px),calc(var(--mx,0)*1px*.5))}
 .name .l.c,.name .l.y,.name .l.m,.name .l.k{display:none}
 .name .row>span:last-child{visibility:visible!important;color:#fff}
-.name .l.g{display:block;color:transparent;-webkit-text-stroke:5px #fff;-webkit-mask-image:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#000 0 40%,transparent 72%);mask-image:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#000 0 40%,transparent 72%);filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 20px rgba(255,255,255,.85))}
+
 #htn{position:absolute;left:-.06em;top:-.12em;width:calc(100% + .12em);height:calc(100% + .24em);pointer-events:none;z-index:3;display:none}
 .name .l{transition:transform .7s cubic-bezier(.2,.9,.1,1)}
 .name.locked .l.c,.name.locked .l.y,.name.locked .l.m{transform:translate(0,0)}
@@ -440,23 +440,29 @@ if('IntersectionObserver' in window){
 })(0);
 hoverCursor(mail,'ESCRIBIR');
 
-/* nombre: contorno brillante (luz en bucle) */
+/* nombre: extrusion 3D (base hit-the-floor mejorada, luz en bucle) */
 {
-const nameEl=$('#name');
-const grows=$$('#name .row').map(row=>{const g=row.lastElementChild.cloneNode(true);g.className='l g';g.setAttribute('aria-hidden','true');g.style.visibility='visible';row.insertBefore(g,row.lastElementChild);return g});
-const perim=(u,W,H)=>{u=((u%1)+1)%1;const P=2*(W+H);let d=u*P;
-  if(d<W)return[d,0];d-=W;if(d<H)return[W,d];d-=H;if(d<W)return[W-d,H];d-=W;return[0,H-d]};
-let gt0=0;
-(function glowL(now){requestAnimationFrame(glowL);
+const spans3=$$('#name .row > span:last-child');
+const ramp=t=>{const g=Math.round(214-124*t);return `rgb(${g},${g},${g})`};
+let t3=0;
+(function loop3(now){requestAnimationFrame(loop3);
   if(reduce)return;
   if(!root.classList.contains('ready'))return;
-  if(!gt0)gt0=now;
+  if(!t3)t3=now;
   if(typeof heroVisible!=='undefined'&&!heroVisible)return;
-  const u=(now-gt0)/6500,nr=nameEl.getBoundingClientRect(),pad=12;
-  const pt=perim(u,nr.width-2*pad,nr.height-2*pad);
-  $$('#name .row').forEach((row,ri)=>{const rr=row.getBoundingClientRect();
-    grows[ri].style.setProperty('--gx',(pt[0]+pad-(rr.left-nr.left))+'px');
-    grows[ri].style.setProperty('--gy',(pt[1]+pad-(rr.top-nr.top))+'px')});
+  const a=Math.PI/2+Math.sin((now-t3)/8000*Math.PI*2)*.55;
+  const dx=Math.cos(a),dy=Math.sin(a),F=v=>v.toFixed(1)+'px';
+  const sh=[];
+  for(let i=1;i<=8;i++)sh.push(`${F(dx*i)} ${F(dy*i)} 0 ${ramp(i/8)}`);
+  sh.push(`${F(dx*9)} ${F(dy*9)} 1px rgba(0,0,0,.12)`);
+  sh.push(`0 0 5px rgba(0,0,0,.1)`);
+  sh.push(`${F(dx*2)} ${F(dy*2)} 3px rgba(0,0,0,.3)`);
+  sh.push(`${F(dx*4)} ${F(dy*4)} 6px rgba(0,0,0,.22)`);
+  sh.push(`${F(dx*7)} ${F(dy*7)} 12px rgba(0,0,0,.25)`);
+  sh.push(`${F(dx*13)} ${F(dy*13)} 12px rgba(0,0,0,.2)`);
+  sh.push(`${F(dx*24)} ${F(dy*24)} 24px rgba(0,0,0,.16)`);
+  const css=sh.join(',');
+  spans3.forEach(s=>s.style.textShadow=css);
 })(0);
 }
 
