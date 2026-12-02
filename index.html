@@ -196,8 +196,10 @@ body.onfill .pxl .quote{color:var(--ink)}
 
 /* INDICE */
 .idx{padding:clamp(90px,12vw,180px) var(--pad)}
-.idx h2{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.86;letter-spacing:-.04em;margin-bottom:clamp(30px,5vw,70px)}
-.idx h2 span{color:var(--accent)}
+.pfh .mono{color:var(--mute);margin-bottom:16px}
+.pfh{padding:clamp(90px,12vw,180px) var(--pad) 0}
+.idx h2,.pfh h2{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.86;letter-spacing:-.04em;margin-bottom:clamp(30px,5vw,70px)}
+.idx h2 span,.pfh h2 span{color:var(--accent)}
 .irow{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:clamp(16px,2vw,28px) 0;border-top:1px solid var(--line)}
 .irow .t{font-weight:800;font-stretch:112%;font-size:clamp(22px,4.2vw,64px);letter-spacing:-.035em;line-height:1;text-transform:uppercase;transition:transform .4s cubic-bezier(.2,.9,.1,1),color .3s}
 .irow .mono{color:var(--mute)}
@@ -353,6 +355,11 @@ noscript #pre{display:none}
     <div class="cap mono"><span>Sigue bajando</span><span>Idea → boceto → pieza final</span></div>
   </div>
 </section>
+
+<div class="pfh">
+  <div class="mono rv">Portafolio</div>
+  <h2 class="rv">De la plancha<br><span>a la calle</span></h2>
+</div>
 
 <div id="pliegos"></div>
 
